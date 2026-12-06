@@ -1,14 +1,22 @@
 package ru.vsu.cs.oop.nuriev_t_m.my_pass_manager;
 
+import java.util.UUID;
+
 public class PasswordEntry {
+    private String id;
     private String serviceName;
     private String username;
     private String password;
 
     public PasswordEntry(String serviceName, String username, String password) {
+        this.id = UUID.randomUUID().toString();
         this.serviceName = serviceName;
         this.username = username;
         this.password = password;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public String getServiceName() {
