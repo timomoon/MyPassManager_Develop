@@ -1,9 +1,10 @@
 package ru.vsu.cs.oop.nuriev_t_m.my_pass_manager;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
-public class PasswordManager {
+public class PasswordManager implements Iterable<PasswordEntry> {
     private List<PasswordEntry> entries;
 
     public PasswordManager() {
@@ -41,6 +42,11 @@ public class PasswordManager {
     }
 
     public List<PasswordEntry> getAllEntries() {
-        return new ArrayList<>(entries);
+        return List.copyOf(entries);
+    }
+
+    @Override
+    public Iterator<PasswordEntry> iterator() {
+        return List.copyOf(entries).iterator();
     }
 }
