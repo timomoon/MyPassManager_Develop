@@ -18,14 +18,26 @@ public class PasswordManager {
         entries.remove(entry);
     }
 
-    public PasswordEntry findByService(String serviceName) {
+    public PasswordEntry findById(String id) {
         for (PasswordEntry entry : entries) {
-            if (entry.getServiceName().equalsIgnoreCase(serviceName)) {
+            if (entry.getId().equals(id)) {
                 return entry;
             }
         }
 
         return null;
+    }
+
+    public List<PasswordEntry> findByService(String serviceName) {
+        List<PasswordEntry> result = new ArrayList<>();
+
+        for (PasswordEntry entry : entries) {
+            if (entry.getServiceName().equalsIgnoreCase(serviceName)) {
+                result.add(entry);
+            }
+        }
+
+        return List.copyOf(result);
     }
 
     public List<PasswordEntry> getAllEntries() {
