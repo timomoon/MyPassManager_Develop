@@ -1,4 +1,3 @@
-
 package ru.vsu.cs.oop.nuriev_t_m.my_pass_manager;
 
 public class CoderDecoder {
