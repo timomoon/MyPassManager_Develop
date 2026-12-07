@@ -1,47 +1,124 @@
 package ru.vsu.cs.oop.nuriev_t_m.my_pass_manager;
 
-import java.sql.SQLOutput;
+import java.util.Iterator;
+import java.util.List;
 
 public class PasswordManagerCheck {
 
     public static void main(String[] args) {
         PasswordManager manager = new PasswordManager();
 
-        PasswordEntry google = new PasswordEntry(
-                "Google",
-                "exampleG@gmail.com",
-                "google123"
-        );
-        PasswordEntry steam = new PasswordEntry(
-                "Steam",
-                "exampleS@gmail.com",
-                "steam123"
-        );
-        PasswordEntry telegram = new PasswordEntry(
-                "Telegram",
-                "exampleT@gmail.com",
-                "telegram123"
+        PasswordEntry google1 = new PasswordEntry(
+                "Google", "user1@gmail.com", "pass1"
         );
 
-        manager.addEntry(google);
-        manager.addEntry(steam);
-        manager.addEntry(telegram);
+        PasswordEntry google2 = new PasswordEntry(
+                "Google", "user2@gmail.com", "pass2"
+        );
 
-        System.out.println("Количество записей в списке: " + manager.getAllEntries().size());
+        manager.addEntry(google1);
+        manager.addEntry(google2);
 
-        PasswordEntry found = manager.findByService("google");
+        System.out.println("id первой записи: " + google1.getId());
+        System.out.println("id второй записи: " + google2.getId());
 
-        System.out.println("Найдена запись : " + found.getServiceName());
-        System.out.println("Логин : " + found.getUsername());
+        System.out.println("колво записей: "
+                + manager.getAllEntries().size());
 
-        manager.removeEntry(google);
+        PasswordEntry foundById = manager.findById(google2.getId());
 
-        System.out.println("Количество записей после удаления: " + manager.getAllEntries().size());
-
-        System.out.println("Оставшиеся записи:");
-        for (PasswordEntry entry : manager.getAllEntries()){
-            System.out.println(entry.getServiceName());
+        if (foundById != null) {
+            System.out.println("Найден аккаунт по id: "
+                    + foundById.getUsername());
+        } else {
+            System.out.println("запись с таким id не найдена");
         }
-    }
 
+        List<PasswordEntry> foundByService =
+                manager.findByService("Google");
+
+        System.out.println("все найденные аккаунты google:");
+
+        for (PasswordEntry entry : foundByService) {
+            System.out.println(entry.getUsername());
+        }
+        System.out.println("перебор через iterable ");
+
+        for (PasswordEntry entry : manager) {
+            System.out.println(entry.getServiceName()
+                    + "-" + entry.getUsername());
+        }
+
+        CoderDecoder coder = new CoderDecoder();
+
+        String original = "checkEncode";
+        String encrypted = coder.encrypt(original);
+        String decrypted = coder.decrypt(encrypted);
+
+        System.out.println("исходный: " + original);
+        System.out.println("зашифрованный: " + encrypted);
+        System.out.println("расшифрованный: " + decrypted);
+
+        FileManager fileManager = new FileManager();
+
+        try {
+            fileManager.save(manager, "passwords.json");
+            System.out.println("Файл сохранён");
+
+            PasswordManager loadedManager = fileManager.load("passwords.json");
+            System.out.println("Файл загружен");
+
+            for (PasswordEntry entry : loadedManager) {
+                System.out.println(entry.getServiceName() + " - " + entry.getUsername());
+            }
+
+            System.out.println("проверка ID:");
+
+            System.out.println(
+                    manager.getAllEntries().get(0).getId()
+                            .equals(loadedManager.getAllEntries().get(0).getId())
+            );
+
+            System.out.println(
+                    manager.getAllEntries().get(1).getId()
+                            .equals(loadedManager.getAllEntries().get(1).getId())
+            );
+
+        } catch (Exception e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+
+
+        Storage storage = new Storage();
+        System.out.println("Первое добавление файла: " + storage.addFile("passwords.json"));
+        System.out.println("Добавление того же файла: " + storage.addFile("passwords.json"));
+
+        storage.addFile("passwords.json");
+        storage.addFile("backup.json");
+        storage.addFile("work.json");
+
+        System.out.println(storage.getFileWithIndex(0));
+        System.out.println(storage.getFileWithIndex(1));
+        System.out.println(storage.getFileWithIndex(2));
+        System.out.println(storage.getFileWithIndex(3));
+        System.out.println(storage.getFileWithName("backup.json"));
+        System.out.println(storage.getFileWithName("other.json"));
+
+        for (String file : storage) {
+            System.out.println(file);
+        }
+
+        for (String file : storage.getFiles()) {
+            System.out.println(file);
+        }
+
+        /* manager.getAllEntries().clear();
+        Iterator<PasswordEntry> iterator = manager.iterator();
+
+        iterator.next();
+        iterator.remove(); */
+
+    }
 }
+

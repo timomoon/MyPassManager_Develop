@@ -1,5 +1,6 @@
 package ru.vsu.cs.oop.nuriev_t_m.my_pass_manager;
 
+import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
@@ -31,6 +32,7 @@ public class GuiWindow extends JFrame {
         JButton connectButton = new JButton("Подключить файл");
         JButton loadButton = new JButton("Загрузить пароли");
         JButton saveButton = new JButton("Сохранить пароли");
+        JButton editButton = new JButton("Изменить пароль");
 
         JPanel buttonsPanel = new JPanel();
 
@@ -38,6 +40,7 @@ public class GuiWindow extends JFrame {
         buttonsPanel.add(connectButton);
         buttonsPanel.add(loadButton);
         buttonsPanel.add(saveButton);
+        buttonsPanel.add(editButton);
 
         filesModel = new DefaultListModel<>();
         filesList = new JList<>(filesModel);
@@ -57,6 +60,7 @@ public class GuiWindow extends JFrame {
         connectButton.addActionListener(e -> connectFile());
         loadButton.addActionListener(e -> loadFile());
         saveButton.addActionListener(e -> saveFile());
+
 
         filesList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
